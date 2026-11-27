@@ -508,7 +508,7 @@ class T1wSegmentationProcessor(CrossSectionalProcessor):
                     )
 
                 if not exists(join(proc_utils_dir, anat_seg)) or force_flag:
-
+                    os.makedirs(proc_utils_dir, exist_ok=True)
                     proxy = nib.load(join(raw_dirname, t1w_file.filename))
                     run_code = self._check_file(proxy)
                     if run_code["run_flag"]:
